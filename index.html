@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Utherverse Music Video</title>
+<title>Music Video</title>
 
 <style>
 html, body {
@@ -20,82 +20,21 @@ html, body {
     position: fixed;
     top: 0;
     left: 0;
-    width: 100vw !important;
-    height: 100vh !important;
+    width: 100vw;
+    height: 100vh;
+    border: none;
 }
 </style>
 </head>
 
 <body>
 
-<div id="player"></div>
-
-<script src="https://www.youtube.com/iframe_api"></script>
-
-<script>
-let player;
-
-function onYouTubeIframeAPIReady() {
-
-    player = new YT.Player('player', {
-
-        videoId: '3Y6u1gmEGWY',
-
-        playerVars: {
-            autoplay: 1,
-            controls: 0,
-            disablekb: 1,
-            fs: 1,
-            modestbranding: 1,
-            rel: 0,
-            iv_load_policy: 3,
-            playsinline: 1,
-            loop: 1,
-            playlist: '3Y6u1gmEGWY'
-        },
-
-        events: {
-            onReady: onPlayerReady,
-            onStateChange: onPlayerStateChange
-        }
-    });
-}
-
-function onPlayerReady(event) {
-
-    event.target.playVideo();
-
-    // Extra poging voor autoplay
-    setTimeout(function () {
-        try {
-            event.target.playVideo();
-        } catch(e) {}
-    }, 1000);
-}
-
-function onPlayerStateChange(event) {
-
-    // Herstart automatisch wanneer video eindigt
-    if (event.data === YT.PlayerState.ENDED) {
-        player.seekTo(0);
-        player.playVideo();
-    }
-}
-
-// Altijd volledig scherm vullen
-window.addEventListener('resize', resizePlayer);
-
-function resizePlayer() {
-    const iframe = document.querySelector('iframe');
-
-    if (iframe) {
-        iframe.style.width = window.innerWidth + 'px';
-        iframe.style.height = window.innerHeight + 'px';
-    }
-}
-
-setInterval(resizePlayer, 1000);
-</script>
+<iframe
+    id="player"
+    src="https://www.youtube.com/embed/3Y6u1gmEGWY?autoplay=1&mute=0&controls=0&loop=1&playlist=3Y6u1gmEGWY&rel=0&modestbranding=1&fs=1"
+    allow="autoplay; fullscreen"
+    allowfullscreen>
+</iframe>
 
 </body>
 </html>
